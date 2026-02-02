@@ -1,0 +1,306 @@
+/* ========================================
+   RESET AND BASE STYLES
+   ======================================== */
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+   
+}
+
+/* Body styling with gradient background */
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    /* Purple gradient */
+    overflow: hidden;
+    /* Hide scrollbars */
+}
+
+/* ========================================
+   CANVAS CONTAINER
+   ======================================== */
+
+/* Full viewport container for 3D canvas */
+#canvas-container {
+    width: 100vw;
+  
+    height: 100vh;
+
+    position: relative;
+}
+
+/* Ensure canvas fills container */
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* ========================================
+   CONTROL PANEL
+   ======================================== */
+
+
+#controls {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(255, 255, 255, 0.95);
+    
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+ 
+    max-width: 300px;
+    max-height: 90vh;
+ 
+    overflow-y: auto;
+    
+}
+
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+
+/* Main heading */
+h1 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #333;
+    border-bottom: 3px solid #667eea;
+   
+    padding-bottom: 10px;
+}
+
+/* Section headings */
+h2 {
+    font-size: 16px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    color: #555;
+    font-weight: 600;
+}
+
+/* ========================================
+   FILE INPUT STYLING
+   ======================================== */
+
+.file-input-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #555;
+    font-size: 14px;
+}
+
+input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: 2px dashed #667eea;
+ 
+    border-radius: 8px;
+    background: #f8f9ff;
+
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.3s;
+   
+}
+
+input[type="file"]:hover {
+    background: #eef0ff;
+    border-color: #764ba2;
+    transform: translateY(-2px);
+    /* Slight lift effect */
+}
+
+/* ========================================
+   BUTTON STYLING
+   ======================================== */
+
+.button-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+/* Base button styling */
+button {
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: 0 4px 8px rgba(102, 126, 234, 0.3);
+}
+
+/* Button hover effect */
+button:hover {
+    transform: translateY(-3px);
+   
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.5);
+ 
+}
+
+/* Button click effect */
+button:active {
+    transform: translateY(-1px);
+}
+
+/* Special styling for reset button */
+.reset-btn {
+    width: 100%;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+ 
+    font-size: 15px;
+    padding: 14px;
+}
+
+/* ========================================
+   SELECT DROPDOWN STYLING
+   ======================================== */
+
+select {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #667eea;
+    border-radius: 8px;
+    background: white;
+    font-size: 14px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+
+select:hover {
+    border-color: #764ba2;
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+}
+
+
+select:focus {
+    outline: none;
+    border-color: #764ba2;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+/* ========================================
+   STATUS MESSAGE STYLING
+   ======================================== */
+
+/* Status message container */
+#status {
+    margin-top: 20px;
+    padding: 12px;
+    background: #f0f0f0;
+    /* Default gray */
+    border-radius: 8px;
+    font-size: 13px;
+    color: #666;
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+
+
+#status.success {
+    background: #d4edda;
+    color: #155724;
+    border-left: 4px solid #28a745;
+}
+
+/* Error message (red) */
+#status.error {
+    background: #f8d7da;
+    color: #721c24;
+    border-left: 4px solid #dc3545;
+}
+
+/* ========================================
+   LOADING SPINNER ANIMATION
+   ======================================== */
+
+.loading {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #667eea;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 10px;
+}
+
+/* Rotation animation */
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* ========================================
+   SCROLLBAR STYLING (WebKit browsers)
+   ======================================== */
+
+/* Scrollbar track */
+#controls::-webkit-scrollbar {
+    width: 8px;
+}
+
+#controls::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+/* Scrollbar thumb (draggable part) */
+#controls::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 10px;
+}
+
+/* Scrollbar thumb hover */
+#controls::-webkit-scrollbar-thumb:hover {
+    background: #764ba2;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN (Mobile)
+   ======================================== */
+
+@media (max-width: 768px) {
+    #controls {
+        max-width: 280px;
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 20px;
+    }
+
+    button {
+        font-size: 12px;
+        padding: 10px 12px;
+    }
+}

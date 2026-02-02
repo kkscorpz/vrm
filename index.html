@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VRM</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Main container  -->
+    <div id="canvas-container"></div>
+
+    <!-- Control panel on the left side -->
+    <div id="controls">
+      <h1>VRM</h1>
+
+      <!-- File upload section -->
+      <div class="file-input-group">
+        <label for="vrm-file"> Load VRM Model:</label>
+        <input type="file" id="vrm-file" accept=".vrm" />
+      </div>
+
+      <!-- Walk animation -->
+      <h2>Walk Animation:</h2>
+      <div class="button-group">
+        <button id="walk-btn" onclick="playWalkAnimation()">Play Walk</button>
+        <button onclick="stopWalkAnimation()">Stop Walk</button>
+      </div>
+
+      <!-- expressions -->
+      <h2>Expressions:</h2>
+      <div class="button-group">
+        <button onclick="playExpression('happy')">😊 Happy</button>
+        <button onclick="playExpression('sad')">😢 Sad</button>
+        <button onclick="playExpression('angry')">😠 Angry</button>
+        <button onclick="playExpression('relaxed')">😌 Relaxed</button>
+        <button onclick="playExpression('neutral')">😐 Neutral</button>
+      </div>
+
+      <!--  color selector -->
+      <h2>Background:</h2>
+      <select id="background-select">
+        <option value="dark">Dark Gray</option>
+        <option value="white">White</option>
+        <option value="gradient1">Blue</option>
+        <option value="gradient2">Red</option>
+        <option value="sky">Sky Blue</option>
+      </select>
+
+      <!-- Camera position -->
+      <h2>Camera View:</h2>
+      <div class="button-group">
+        <button onclick="setCameraView('front')">Front</button>
+        <button onclick="setCameraView('side')">Side</button>
+        <button onclick="setCameraView('fullbody')">Full Body</button>
+        <button onclick="setCameraView('closeup')">Close Up</button>
+      </div>
+
+      <!-- other actions -->
+      <h2>Actions:</h2>
+      <div class="button-group">
+        <button onclick="takeScreenshot()">Screenshot</button>
+        <button onclick="toggleGrid()">Toggle Grid</button>
+      </div>
+
+      <!-- Reset button -->
+      <button onclick="resetModel()" class="reset-btn">Reset All</button>
+
+      <!--  message display -->
+      <div id="status">Load a VRM model to begin</div>
+    </div>
+
+    <!-- Import map for ES6 modules -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.167.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.167.0/examples/jsm/",
+          "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3/lib/three-vrm.module.min.js"
+        }
+      }
+    </script>
+
+    <!-- Main JavaScript file -->
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
